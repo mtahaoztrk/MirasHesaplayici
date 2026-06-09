@@ -42,7 +42,7 @@ const PIE_COLORS = ['#2DD4BF', '#F59E0B', '#EF4444', '#3B82F6', '#8B5CF6', '#EC4
 
 const HADISLER = [
   { arapca: "فَأَعْطُوا كُلَّ ذِي حَقٍّ حَقَّهُ", turkce: "Her hak sahibine hakkını verin.", kaynak: "(Buhârî, Ferâiz 3)" },
-  { arapca: "أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا فَمَا بَقِيَ فَهُوَ لِأَوْلَى رَجُلٍ ذَكَرٍ", turkce: "Miras paylarını sahiplerine verin. Kalan, en yakın erkek akrabaya aittir.", kaynak: "(Buhârî, Ferâiz 5)" },
+  { arapca: "أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا فَمَا بَقِيَ فَهُوَ لِأَوْLَى رَجُلٍ ذَكَرٍ", turkce: "Miras paylarını sahiplerine verin. Kalan, en yakın erkek akrabaya aittir.", kaynak: "(Buhârî, Ferâiz 5)" },
   { arapca: "لَا يَرِثُ الْمُسْلِمُ الْكَافِرَ وَلَا الْكَافِرُ الْمُسْلِمَ", turkce: "Müslüman kâfire, kâfir de Müslümana mirasçı olamaz.", kaynak: "(Buhârî, Ferâiz 9)" }
 ];
 
@@ -81,6 +81,32 @@ export default function MirasApp() {
   const [adLoaded, setAdLoaded] = useState(false);
   const [calcCount, setCalcCount] = useState(0); // Hesaplama sayacı
 
+  const checkRating = async () => {
+    try {
+      const hasRated = await AsyncStorage.getItem('hasRatedApp');
+      if (hasRated !== 'true') {
+        setTimeout(() => {
+          Alert.alert(
+            "Bizi Değerlendirin ⭐",
+            "Miras Hesaplayıcı uygulamasını faydalı buldunuz mu? Play Store'da bize 5 yıldız vererek daha fazla kişiye ulaşmamıza destek olabilirsiniz.",
+            [
+              { text: "Daha Sonra", style: "cancel" },
+              { 
+                text: "Puan Ver", 
+                onPress: async () => {
+                  await AsyncStorage.setItem('hasRatedApp', 'true');
+                  Linking.openURL(PLAY_STORE_URL);
+                } 
+              }
+            ]
+          );
+        }, 1000);
+      }
+    } catch (e) {
+      console.log("Puanlama durumu okunamadı.");
+    }
+  };
+
   useEffect(() => {
     const checkForUpdates = async () => {
       try {
@@ -105,8 +131,11 @@ export default function MirasApp() {
 
     const unsubscribeLoaded = interstitial.addAdEventListener(AdEventType.LOADED, () => setAdLoaded(true));
     const unsubscribeClosed = interstitial.addAdEventListener(AdEventType.CLOSED, () => {
-      setAdLoaded(false); interstitial.load(); setModalVisible(true);
+      setAdLoaded(false); 
+      interstitial.load(); 
+      checkRating();
     });
+    
     interstitial.load();
     return () => { unsubscribeLoaded(); unsubscribeClosed(); };
   }, []);
@@ -145,42 +174,20 @@ export default function MirasApp() {
     motor.yukle(inputs); 
     setResult(motor.hesapla());
 
-    // 10 hesaplamada bir reklam gösterimi
-    const nextCount = calcCount + 1;
-    setCalcCount(nextCount);
-
-    if (nextCount % 10 === 0 && adLoaded) {
-      interstitial.show();
-    } else {
-      setModalVisible(true);
-      if (nextCount % 10 === 0 && !adLoaded) interstitial.load(); 
-    }
+    // Sayacı artır ve beklemeden modalı aç
+    setCalcCount(prev => prev + 1);
+    setModalVisible(true);
   };
 
   const handleCloseModal = async () => {
-    setModalVisible(false);
-    try {
-      const hasRated = await AsyncStorage.getItem('hasRatedApp');
-      if (hasRated !== 'true') {
-        setTimeout(() => {
-          Alert.alert(
-            "Bizi Değerlendirin ⭐",
-            "Miras Hesaplayıcı uygulamasını faydalı buldunuz mu? Play Store'da bize 5 yıldız vererek daha fazla kişiye ulaşmamıza destek olabilirsiniz.",
-            [
-              { text: "Daha Sonra", style: "cancel" },
-              { 
-                text: "Puan Ver", 
-                onPress: async () => {
-                  await AsyncStorage.setItem('hasRatedApp', 'true');
-                  Linking.openURL(PLAY_STORE_URL);
-                } 
-              }
-            ]
-          );
-        }, 1000);
-      }
-    } catch (e) {
-      console.log("Puanlama durumu okunamadı.");
+    setModalVisible(false); // Modalı kapat
+
+    // Kapatırken 10. hesaplamaya ulaşıldıysa ve reklam yüklüyse reklamı göster
+    if (calcCount > 0 && calcCount % 10 === 0 && adLoaded) {
+      interstitial.show();
+    } else {
+      // Reklam gösterilmeyecekse puanlama kontrolüne geç
+      checkRating();
     }
   };
 
@@ -380,9 +387,13 @@ export default function MirasApp() {
                   
                   <View style={styles.logsContainer}>
                     <Text style={styles.logsTitle}>Mantık ve Deliller:</Text>
-                    {result && result.logs.map((log, i) => (
-                       <Text key={i} style={[styles.logText, log.includes("AVL") && styles.avlLogText]}>• {log}</Text>
-                    ))}
+                    {result && result.logs.map((log, i) => {
+                       // Gelen log metnindeki karı/Karı kelimelerini zevce/Zevce olarak değiştirir
+                       const formattedLog = log.replace(/Karı/g, 'Zevce').replace(/karı/g, 'zevce');
+                       return (
+                          <Text key={i} style={[styles.logText, formattedLog.includes("AVL") && styles.avlLogText]}>• {formattedLog}</Text>
+                       );
+                    })}
                   </View>
                 </View>
             </ScrollView>
