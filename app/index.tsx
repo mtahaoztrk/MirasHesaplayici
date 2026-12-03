@@ -70,6 +70,16 @@ const HADISLER = [
   { arapca: 'فَأَعْطُوا كُلَّ ذِي حَقٍّ حَقَّهُ', turkce: 'Her hak sahibine hakkını verin.', kaynak: 'Buhârî, Ferâiz 3' },
   { arapca: 'أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا فَمَا بَقِيَ فَهُوَ لِأَوْلَى رَجُلٍ ذَكَرٍ', turkce: 'Miras paylarını sahiplerine verin. Kalan, en yakın erkek akrabaya aittir.', kaynak: 'Buhârî, Ferâiz 5' },
   { arapca: 'لَا يَرِثُ الْمُسْلِمُ الْكَافِرَ وَلَا الْكَافِرُ الْمُسْلِمَ', turkce: 'Müslüman kâfire, kâfir de Müslümana mirasçı olamaz.', kaynak: 'Buhârî, Ferâiz 9' },
+  { arapca: 'تَعَلَّمُوا الْفَرَائِضَ وَعَلِّمُوهَا النَّاسَ فَإِنَّهَا نِصْفُ الْعِلْمِ', turkce: 'Ferâizi öğrenin ve insanlara öğretin; çünkü o ilmin yarısıdır.', kaynak: 'İbn Mâce, Ferâiz 1' },
+  { arapca: 'إِنَّ اللَّهَ قَدْ أَعْطَى كُلَّ ذِي حَقٍّ حَقَّهُ فَلَا وَصِيَّةَ لِوَارِثٍ', turkce: 'Allah her hak sahibine hakkını vermiştir; artık mirasçıya vasiyet yoktur.', kaynak: 'Ebû Dâvûd, Vesâyâ 6; Tirmizî, Vesâyâ 5' },
+  { arapca: 'الثُّلُثُ وَالثُّلُثُ كَثِيرٌ، إِنَّكَ أَنْ تَذَرَ وَرَثَتَكَ أَغْنِيَاءَ خَيْرٌ مِنْ أَنْ تَذَرَهُمْ عَالَةً يَتَكَفَّفُونَ النَّاسَ', turkce: 'Üçte bir; üçte bir de çoktur. Mirasçılarını zengin bırakman, onları insanlara el açar halde bırakmandan hayırlıdır.', kaynak: 'Buhârî, Vesâyâ 2; Müslim, Vasiyyet 5' },
+  { arapca: 'مَنْ تَرَكَ مَالًا فَلِوَرَثَتِهِ', turkce: 'Kim mal bırakırsa, o mal mirasçılarınındır.', kaynak: 'Buhârî, Ferâiz 4; Müslim, Ferâiz 14' },
+  { arapca: 'الْقَاتِلُ لَا يَرِثُ', turkce: 'Katil (öldürdüğü kişiye) mirasçı olamaz.', kaynak: 'Tirmizî, Ferâiz 17; İbn Mâce, Diyât 14' },
+  { arapca: 'الْخَالُ وَارِثُ مَنْ لَا وَارِثَ لَهُ', turkce: 'Dayı, mirasçısı olmayanın mirasçısıdır.', kaynak: 'Ebû Dâvûd, Ferâiz 8; Tirmizî, Ferâiz 12' },
+  { arapca: 'إِذَا اسْتَهَلَّ الْمَوْلُودُ وُرِّثَ', turkce: 'Yeni doğan bebek ses çıkarırsa (canlı doğarsa) mirasçı olur.', kaynak: 'Ebû Dâvûd, Ferâiz 15' },
+  { arapca: 'أَعْطِ ابْنَتَيْ سَعْدٍ الثُّلُثَيْنِ وَأَعْطِ أُمَّهُمَا الثُّمُنَ وَمَا بَقِيَ فَهُوَ لَكَ', turkce: "Sa'd'ın iki kızına üçte iki, annelerine sekizde bir ver; kalan senindir.", kaynak: 'Ebû Dâvûd, Ferâiz 4; Tirmizî, Ferâiz 3' },
+  { arapca: 'لِلِابْنَةِ النِّصْفُ وَلِابْنَةِ الِابْنِ السُّدُسُ تَكْمِلَةَ الثُّلُثَيْنِ وَمَا بَقِيَ فَلِلْأُخْتِ', turkce: "Kıza yarım, oğlun kızına üçte ikiyi tamamlamak için altıda bir; kalan kız kardeşindir. (İbn Mes'ûd, Peygamberimizin hükmü olarak nakleder.)", kaynak: 'Buhârî, Ferâiz 8' },
+  { arapca: 'الْوَلَاءُ لِمَنْ أَعْتَقَ', turkce: 'Velâ (azat edilenin mirası) azat edene aittir.', kaynak: 'Buhârî, Ferâiz 19; Müslim, Itk 6' },
 ];
 
 const LABELS: Record<string, string> = {
