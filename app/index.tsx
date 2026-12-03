@@ -67,7 +67,7 @@ const RADIUS = { sm: 10, md: 14, lg: 20, pill: 999 };
 const PIE_COLORS = ['#2DD4BF', '#E8B04B', '#F87171', '#60A5FA', '#A78BFA', '#F472B6', '#34D399', '#FB923C', '#818CF8', '#22D3EE'];
 
 const HADISLER = [
-  { arapca: 'فَأَعْطُوا كُلَّ ذِي حَقٍّ حَقَّهُ', turkce: 'Her hak sahibine hakkını verin.', kaynak: 'Buhârî, Ferâiz 3' },
+  { arapca: 'فَأَعْطِ كُلَّ ذِي حَقٍّ حَقَّهُ', turkce: 'Her hak sahibine hakkını ver.', kaynak: 'Buhârî, Savm 51; Edeb 86' },
   { arapca: 'أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا فَمَا بَقِيَ فَهُوَ لِأَوْلَى رَجُلٍ ذَكَرٍ', turkce: 'Miras paylarını sahiplerine verin. Kalan, en yakın erkek akrabaya aittir.', kaynak: 'Buhârî, Ferâiz 5' },
   { arapca: 'لَا يَرِثُ الْمُسْلِمُ الْكَافِرَ وَلَا الْكَافِرُ الْمُسْلِمَ', turkce: 'Müslüman kâfire, kâfir de Müslümana mirasçı olamaz.', kaynak: 'Buhârî, Ferâiz 9' },
   { arapca: 'تَعَلَّمُوا الْفَرَائِضَ وَعَلِّمُوهَا النَّاسَ فَإِنَّهَا نِصْفُ الْعِلْمِ', turkce: 'Ferâizi öğrenin ve insanlara öğretin; çünkü o ilmin yarısıdır.', kaynak: 'İbn Mâce, Ferâiz 1' },
